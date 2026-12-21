@@ -1,0 +1,36 @@
+{
+  // Press F5 with a lesson file open to run it under the debugger.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug current lesson",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true
+    },
+    {
+      "name": "Debug current lesson (step INTO LangChain/LangGraph code)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug current lesson (FAKE offline model)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "LLM_PROVIDER": "fake" },
+      "justMyCode": true
+    }
+  ]
+}

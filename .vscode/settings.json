@@ -1,0 +1,5 @@
+{
+  // Windows path. On Mac/Linux use: ${workspaceFolder}/.venv/bin/python
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true
+}
