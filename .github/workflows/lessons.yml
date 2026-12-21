@@ -1,0 +1,20 @@
+name: Run all lessons
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies
+        run: uv sync
+      - name: Run every lesson with the fake offline model
+        run: uv run python scripts/run_all.py
+        env:
+          LLM_PROVIDER: fake
+          NO_COLOR: "1"
